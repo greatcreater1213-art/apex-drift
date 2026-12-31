@@ -613,7 +613,7 @@ export class RacingEngine {
     );
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    this.renderer.toneMappingExposure = 1.12;
+    this.renderer.toneMappingExposure = 0.92;
     this.renderer.shadowMap.enabled = false;
 
     const canvas = this.renderer.domElement;
@@ -626,7 +626,7 @@ export class RacingEngine {
 
     this.scene = new THREE.Scene();
     this.scene.background = new THREE.Color(0xcfa07b);
-    this.scene.fog = new THREE.FogExp2(0xcfa07b, 0.0054);
+    this.scene.fog = new THREE.FogExp2(0xcfa07b, 0.0035);
 
     // Studio PMREM reflections for crisp metallic clearcoat & alloy rims
     const pmrem = new THREE.PMREMGenerator(this.renderer);
