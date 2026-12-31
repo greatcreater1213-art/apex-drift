@@ -5,10 +5,10 @@ import type { ProceduralTextureSet } from './textures';
 import type { CarBodyStyle } from './types';
 
 export const CAR_GLB_URLS: Record<CarBodyStyle, string> = {
-  apex: '/car1.glb', // Mid-Engine Supercar
-  vortex: '/car2.glb', // Sixties Sports Coupe
-  solaris: '/car3.glb', // Electric Hypercar
-  phantom: '/car4.glb', // Ducktail Coupe
+  apex: './car1.glb', // Mid-Engine Supercar
+  vortex: './car2.glb', // Sixties Sports Coupe
+  solaris: './car3.glb', // Electric Hypercar
+  phantom: './car4.glb', // Ducktail Coupe
 };
 
 export const SUPERCAR_GLB_URL = CAR_GLB_URLS.apex;
