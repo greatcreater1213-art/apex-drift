@@ -598,7 +598,7 @@ export class RacingEngine {
 
     try {
       this.renderer = new THREE.WebGLRenderer({
-        antialias: false,
+        antialias: true,
         powerPreference: 'high-performance',
       });
     } catch {
@@ -608,9 +608,8 @@ export class RacingEngine {
     const w = Math.max(1, this.container.clientWidth);
     const h = Math.max(1, this.container.clientHeight);
     this.renderer.setSize(w, h);
-    this.renderer.setPixelRatio(
-      window.innerWidth < 1024 ? 1 : Math.min(window.devicePixelRatio || 1, 1.25),
-    );
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 0.92;
