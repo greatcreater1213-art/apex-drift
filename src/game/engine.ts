@@ -652,16 +652,16 @@ export class RacingEngine {
     this.buildRoadAndEnvironment();
     this.buildGarageStudio();
 
-    // Pre-build all 4 distinct Garage sports cars so switching/previewing is instant (zero lag)
+        // Pre-build all 4 distinct Garage sports cars (kept hidden until needed as fallback)
     for (const spec of GARAGE_CARS) {
       const rig = createPlayerCar(this.textures, spec);
-      rig.group.visible = spec.id === this.equippedCarId;
+      rig.group.visible = false;
       this.scene.add(rig.group);
       this.playerCars.set(spec.id, rig);
     }
     this.activeCarRig = this.playerCars.get(this.equippedCarId)!;
 
-    // Load all 4 real 3D .glb garage cars (procedural fallback stays visible until each loads)
+    // Load all 4 real 3D .glb garage cars before revealing the scene
     for (const spec of GARAGE_CARS) {
       const url = CAR_GLB_URLS[spec.id];
       const cancel = loadGlbCar(
@@ -701,8 +701,10 @@ export class RacingEngine {
           }
         },
         () => {
-          // Keep procedural fallback car seamlessly if network load fails
+          // Reveal procedural fallback car only if .glb network load fails
           if (spec.id === this.equippedCarId) {
+            const fallback = this.playerCars.get(spec.id);
+            if (fallback) fallback.group.visible = true;
             this.notifyInitialReady();
           }
         },
